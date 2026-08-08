@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LRC Lyrics Video Maker</string>
+    <string name="title_activity_main">LRC Lyrics Video Maker</string>
+    <string name="package_name">com.lrcvideomaker.app</string>
+    <string name="custom_url_scheme">com.lrcvideomaker.app</string>
+</resources>

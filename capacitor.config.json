@@ -1,0 +1,9 @@
+{
+  "appId": "com.lrcvideomaker.app",
+  "appName": "LRC Lyrics Video Maker",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}

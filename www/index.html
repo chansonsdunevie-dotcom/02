@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LRC Lyrics Video Maker</title>
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>🎵 LRC Lyrics Video Maker</h1>
+      <span class="version">v1.0</span>
+    </header>
+
+    <div class="main-layout">
+      <!-- Panneau de contrôle gauche -->
+      <aside class="control-panel">
+
+        <!-- Section Audio -->
+        <section class="panel-section">
+          <h2>🎧 Audio</h2>
+          <button id="btn-import-audio" class="btn-primary">📁 Importer Audio</button>
+          <div id="audio-info" class="file-info hidden">
+            <span id="audio-name"></span>
+            <span id="audio-duration"></span>
+          </div>
+        </section>
+
+        <!-- Section LRC -->
+        <section class="panel-section">
+          <h2>📝 Paroles LRC</h2>
+          <button id="btn-import-lrc" class="btn-primary">📁 Importer LRC</button>
+          <div id="lrc-info" class="file-info hidden">
+            <span id="lrc-lines-count"></span> lignes chargées
+          </div>
+        </section>
+
+        <!-- Section Texte -->
+        <section class="panel-section">
+          <h2>✏️ Style du texte</h2>
+          <div class="form-group">
+            <label>Police</label>
+            <select id="font-family">
+              <option value="Arial">Arial</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Impact">Impact</option>
+              <option value="Verdana">Verdana</option>
+              <option value="Times New Roman">Times New Roman</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Police personnalisée (.otf / .ttf)</label>
+            <button id="btn-import-font" class="btn-secondary">📁 Importer une police</button>
+            <div id="font-info" class="file-info font-info-row hidden">
+              <span id="font-name"></span>
+              <button id="btn-reset-font" class="btn-link" title="Revenir aux polices système">✕</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Taille <span id="size-value">48</span>px</label>
+            <input type="range" id="font-size" min="20" max="120" value="48">
+          </div>
+          <div class="form-group">
+            <label>Graisse</label>
+            <select id="font-weight">
+              <option value="normal">Normal</option>
+              <option value="bold">Gras</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Couleur</label>
+            <input type="color" id="font-color" value="#ffffff">
+          </div>
+          <div class="form-group">
+            <label>Contour</label>
+            <input type="color" id="border-color" value="#000000">
+          </div>
+          <div class="form-group">
+            <label>Épaisseur contour</label>
+            <input type="range" id="border-width" min="0" max="10" value="2">
+          </div>
+          <div class="form-group">
+            <label>Alignement</label>
+            <select id="text-align">
+              <option value="center">Centre</option>
+              <option value="left">Gauche</option>
+              <option value="right">Droite</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Position verticale</label>
+            <select id="text-position">
+              <option value="center">Centre</option>
+              <option value="top">Haut</option>
+              <option value="bottom">Bas</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Section Fond -->
+        <section class="panel-section">
+          <h2>🖼️ Fond</h2>
+          <div class="form-group">
+            <label>Type</label>
+            <select id="bg-type">
+              <option value="color">Couleur</option>
+              <option value="image">Image</option>
+              <option value="video">Vidéo</option>
+            </select>
+          </div>
+          <div id="bg-color-wrapper" class="form-group">
+            <label>Couleur</label>
+            <input type="color" id="bg-color" value="#1a1a2e">
+          </div>
+          <button id="btn-import-bg" class="btn-secondary hidden">📁 Importer fond</button>
+          <div id="bg-info" class="file-info hidden"></div>
+        </section>
+
+        <!-- Section Waveform -->
+        <section class="panel-section">
+          <h2>〰️ Waveform</h2>
+          <label class="toggle">
+            <input type="checkbox" id="waveform-enabled">
+            <span>Activer la visualisation</span>
+          </label>
+          <div id="waveform-options" class="hidden">
+            <div class="form-group">
+              <label>Type</label>
+              <select id="waveform-type">
+                <option value="bars">Barres</option>
+                <option value="wave">Onde</option>
+                <option value="circle">Circulaire</option>
+                <option value="spectrum">Spectre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Couleur</label>
+              <input type="color" id="waveform-color" value="#00ff88">
+            </div>
+            <div class="form-group">
+              <label>Taille</label>
+              <input type="range" id="waveform-size" min="50" max="400" value="150">
+            </div>
+            <div class="form-group">
+              <label>Position Y</label>
+              <input type="range" id="waveform-y" min="0" max="100" value="75">
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Notes -->
+        <section class="panel-section">
+          <h2>🎼 Notes</h2>
+          <label class="toggle">
+            <input type="checkbox" id="notes-enabled">
+            <span>Afficher les notes détectées</span>
+          </label>
+          <div id="notes-options" class="hidden">
+            <div class="form-group">
+              <label>Taille <span id="notes-size-value">49</span>px</label>
+              <input type="range" id="notes-size" min="20" max="150" value="49">
+            </div>
+            <div class="form-group">
+              <label>Couleur</label>
+              <input type="color" id="notes-color" value="#00ff88">
+            </div>
+            <div class="form-group">
+              <label>Position horizontale</label>
+              <input type="range" id="notes-x" min="0" max="100" value="50">
+            </div>
+            <div class="form-group">
+              <label>Position verticale</label>
+              <input type="range" id="notes-y" min="0" max="100" value="8">
+            </div>
+            <p id="notes-status" class="file-info hidden"></p>
+          </div>
+        </section>
+
+        <!-- Section Texte personnalisé -->
+        <section class="panel-section">
+          <h2>💬 Texte personnalisé</h2>
+          <label class="toggle">
+            <input type="checkbox" id="customtext-enabled">
+            <span>Afficher un texte libre</span>
+          </label>
+          <div id="customtext-options" class="hidden">
+            <div class="form-group">
+              <label>Texte</label>
+              <textarea id="customtext-content" rows="3" placeholder="Votre texte..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Police</label>
+              <select id="customtext-font">
+                <option value="Arial">Arial</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Impact">Impact</option>
+                <option value="Verdana">Verdana</option>
+                <option value="Times New Roman">Times New Roman</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Police personnalisée (.otf / .ttf)</label>
+              <button id="btn-import-customtext-font" class="btn-secondary">📁 Importer une police</button>
+              <div id="customtext-font-info" class="file-info font-info-row hidden">
+                <span id="customtext-font-name"></span>
+                <button id="btn-reset-customtext-font" class="btn-link" title="Revenir aux polices système">✕</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Taille <span id="customtext-size-value">60</span>px</label>
+              <input type="range" id="customtext-size" min="20" max="250" value="60">
+            </div>
+            <div class="form-group">
+              <label>Couleur</label>
+              <input type="color" id="customtext-color" value="#ffcc00">
+            </div>
+            <div class="form-group">
+              <label>Position horizontale</label>
+              <input type="range" id="customtext-x" min="0" max="100" value="50">
+            </div>
+            <div class="form-group">
+              <label>Position verticale</label>
+              <input type="range" id="customtext-y" min="0" max="100" value="50">
+            </div>
+          </div>
+        </section>
+
+        <!-- Export -->
+        <section class="panel-section">
+          <h2>🎬 Export</h2>
+          <div class="form-group">
+            <label>Résolution</label>
+            <select id="export-resolution">
+              <option value="720x1280">720 × 1280</option>
+              <option value="1080x1920" selected>1080 × 1920</option>
+              <option value="1440x2560">1440 × 2560</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>FPS</label>
+            <select id="export-fps">
+              <option value="30">30 FPS</option>
+              <option value="60">60 FPS</option>
+            </select>
+          </div>
+          <button id="btn-export" class="btn-export" disabled>🚀 Exporter la vidéo</button>
+          <div id="export-progress" class="progress-container hidden">
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <span class="progress-text">Préparation...</span>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- Zone d'aperçu centrale -->
+      <main class="preview-area">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <canvas id="preview-canvas" width="1080" height="1920"></canvas>
+            <div id="preview-overlay" class="preview-overlay">
+              <span class="placeholder-text">Importez un audio et un fichier LRC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contrôles de lecture -->
+        <div class="playback-controls">
+          <button id="btn-play" class="control-btn" disabled>▶</button>
+          <button id="btn-pause" class="control-btn" disabled>⏸</button>
+          <button id="btn-stop" class="control-btn" disabled>⏹</button>
+          <input type="range" id="timeline" min="0" max="100" value="0" disabled>
+          <span id="time-display">00:00 / 00:00</span>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal : questions posées avant chaque export -->
+  <div id="export-options-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>🎬 Options d'export</h3>
+
+      <div class="modal-question">
+        <p>Exporter la vidéo avec la musique ?</p>
+        <div class="modal-choice">
+          <button type="button" class="btn-choice" data-field="withMusic" data-value="true">🎵 Avec musique</button>
+          <button type="button" class="btn-choice" data-field="withMusic" data-value="false">🔇 Sans musique</button>
+        </div>
+      </div>
+
+      <div class="modal-question">
+        <p>Analyser et afficher les notes réelles du son sur la vidéo ?</p>
+        <div class="modal-choice">
+          <button type="button" class="btn-choice" data-field="analyzeNotes" data-value="true">🎼 Oui, afficher les notes</button>
+          <button type="button" class="btn-choice" data-field="analyzeNotes" data-value="false">✕ Non</button>
+        </div>
+        <p class="modal-hint">L'analyse des notes ajoute un peu de temps à l'export.</p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-export-cancel" class="btn-secondary">Annuler</button>
+        <button type="button" id="btn-export-confirm" class="btn-export" disabled>Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="native-bridge.js" type="module"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
